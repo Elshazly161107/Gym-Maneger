@@ -1,0 +1,496 @@
+/* ===================================================
+   Hussein Gym - CSS Root Variables Setup
+   =================================================== */
+:root {
+    --gold-primary: #e6ac00;
+    --gold-light: #f5cb42;
+    --gold-dark: #b38600;
+    --gold-gradient: linear-gradient(135deg, #f5d061 0%, #e6ac00 50%, #997300 100%);
+    --gold-glow: 0 0 15px rgba(230, 172, 0, 0.35);
+
+    --bg-dark: #0a0a0a;
+    --bg-surface: #121212;
+    --bg-card: #171717;
+    --bg-input: #1f1f1f;
+
+    --text-primary: #ffffff;
+    --text-secondary: #a3a3a3;
+    --text-muted: #737373;
+
+    --border-color: #262626;
+    --border-gold: rgba(230, 172, 0, 0.4);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===================================================
+   إعادة تعيين الأساسيات وتنسيق نموذج المدرب
+   =================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 30px 20px;
+}
+
+.signup-container {
+    background-color: var(--bg-card);
+    width: 100%;
+    max-width: 580px;
+    /* تم توسيعها لتناسب نموذج المدرب */
+    padding: 40px 35px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+    transition: border-color var(--transition-fast);
+}
+
+.signup-container:hover {
+    border-color: var(--border-gold);
+}
+
+.signup-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.signup-header h2 {
+    color: var(--gold-primary);
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.signup-header p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* تقسيم الحقول في سطر واحد للشاشات الكبيرة */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 540px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+.input-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.input-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.input-group select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e6ac00'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: left 12px center;
+    background-size: 20px;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+    border-color: var(--gold-primary);
+    box-shadow: var(--gold-glow);
+}
+
+/* حاوية الباسورد وأيقونة العين */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+
+/* الشروط والأحكام */
+.form-options {
+    margin-bottom: 24px;
+}
+
+.terms-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.terms-label input[type="checkbox"] {
+    accent-color: var(--gold-primary);
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+.terms-label a {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.terms-label a:hover {
+    text-decoration: underline;
+}
+
+/* زر التقديم */
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--gold-gradient);
+    color: #000000;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.submit-btn:hover {
+    box-shadow: var(--gold-glow);
+    transform: translateY(-2px);
+}
+
+.submit-btn:active {
+    transform: scale(0.99);
+}
+
+/* الفوتر */
+.signup-footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.signup-footer a {
+    color: var(--gold-primary);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color var(--transition-fast);
+}
+
+.signup-footer a:hover {
+    color: var(--gold-light);
+    text-decoration: underline;
+}
+
+/* ===================================================
+   تنسيقات صفحة نسيت كلمة المرور
+   =================================================== */
+
+.forgot-container {
+    background-color: var(--bg-card);
+    width: 100%;
+    max-width: 440px;
+    padding: 40px 30px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+    position: relative;
+    transition: border-color var(--transition-fast);
+}
+
+.forgot-container:hover {
+    border-color: var(--border-gold);
+}
+
+/* زر العودة للخلف */
+.back-link {
+    display: inline-block;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    transition: color var(--transition-fast);
+}
+
+.back-link:hover {
+    color: var(--gold-primary);
+}
+
+/* الأيقونة والتأثيرات */
+.forgot-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.icon-badge {
+    width: 60px;
+    height: 60px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin: 0 auto 16px auto;
+    box-shadow: var(--gold-glow);
+}
+
+.forgot-header h2 {
+    color: var(--gold-primary);
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.forgot-header p {
+    color: var(--text-secondary);
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+
+/* رسالة النجاح */
+.success-box {
+    text-align: center;
+    background-color: rgba(230, 172, 0, 0.08);
+    border: 1px solid var(--border-gold);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    margin-top: 15px;
+}
+
+.success-box p {
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.secondary-btn {
+    background: transparent;
+    border: 1px solid var(--gold-primary);
+    color: var(--gold-primary);
+}
+
+.secondary-btn:hover {
+    background: var(--gold-primary);
+    color: #000;
+}
+
+/* ===================================================
+   تنسيقات صفحة الشروط والخصوصية الكاملة
+   =================================================== */
+
+.legal-page-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* الهيدر */
+.legal-header {
+    text-align: center;
+    margin-bottom: 35px;
+    position: relative;
+}
+
+.legal-header .back-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: var(--gold-primary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: color var(--transition-fast);
+}
+
+.legal-header .back-btn:hover {
+    color: var(--gold-light);
+}
+
+.legal-header h1 {
+    color: var(--gold-primary);
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.legal-header p {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+/* أزرار التنقل (Tabs) */
+.policy-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.tab-btn {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 12px 28px;
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.tab-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--border-gold);
+}
+
+.tab-btn.active {
+    background: var(--gold-gradient);
+    color: #000;
+    border-color: transparent;
+    box-shadow: var(--gold-glow);
+}
+
+/* محتوى المقالات */
+.legal-content {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    box-shadow: var(--shadow-card);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-content h2 {
+    color: var(--gold-primary);
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.last-updated {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.policy-section {
+    margin-bottom: 28px;
+}
+
+.policy-section h3 {
+    color: var(--text-primary);
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.policy-section p {
+    color: var(--text-secondary);
+    font-size: 14.5px;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.policy-section ul {
+    list-style: disc;
+    padding-right: 20px;
+    color: var(--text-secondary);
+    font-size: 14.5px;
+    line-height: 1.8;
+}
+
+.policy-section ul li {
+    margin-bottom: 6px;
+}
+
+/* أنيميشن التبديل */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .legal-header .back-btn {
+        position: static;
+        display: inline-block;
+        margin-bottom: 15px;
+    }
+
+    .legal-content {
+        padding: 25px 20px;
+    }
+
+    .policy-tabs {
+        flex-direction: column;
+    }
+}

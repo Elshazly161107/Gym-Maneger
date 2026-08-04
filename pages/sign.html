@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>تسجيل حساب جديد | Gym Maneger</title>
+
+        <link rel="stylesheet" href="sign-forget-polices.css">
+        <link rel="icon" href="../media/logo/png/logo-gold-transparant.png">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+            integrity="sha512-p1A9B6...etc..." crossorigin="anonymous"
+            referrerpolicy="no-referrer" />
+    </head>
+    <body>
+        <div class="signup-container">
+            <div class="signup-header">
+                <h2>انضم لفريق المدربين 🏋️‍♂️</h2>
+                <p>أنشئ حسابك كمدرب معتمد وابدأ بتدريب أبطال Hussein Gym</p>
+            </div>
+
+            <form id="trainerSignupForm" novalidate>
+
+                <!-- الاسم الكامل -->
+                <div class="input-group">
+                    <label for="fullName">الاسم الكامل</label>
+                    <input type="text" id="fullName"
+                        placeholder="كابتن/ محمد أحمد" required>
+                </div>
+
+                <!-- البريد الإلكتروني ورقم الهاتف -->
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email"
+                            placeholder="coach@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="phone">رقم الهاتف / الواتساب</label>
+                        <input type="tel" id="phone" placeholder="010XXXXXXXX"
+                            required>
+                    </div>
+                </div>
+
+                <!-- التخصص وسنوات الخبرة -->
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="specialty">التخصص الرئيسي</label>
+                        <select id="specialty" required>
+                            <option value disabled selected>اختر
+                                التخصص...</option>
+                            <option value="bodybuilding">كمال أجسام وفيتنس
+                                (Bodybuilding)</option>
+                            <option value="powerlifting">باورليفتنج وقوة بدنية
+                                (Powerlifting)</option>
+                            <option value="crossfit">كروس فيت
+                                (CrossFit)</option>
+                            <option value="nutrition">تغذية رياضية وتخسيس
+                                (Nutrition)</option>
+                            <option value="rehab">إصابات ملاعب وتأهيل
+                                (Rehab)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="experience">سنوات الخبرة</label>
+                        <input type="number" id="experience" min="1" max="40"
+                            placeholder="مثال: 5" required>
+                    </div>
+                </div>
+
+                <!-- الشهادات والاعتمادات -->
+                <div class="input-group">
+                    <label for="certifications">الشهادات والاعتمادات
+                        الرياضية</label>
+                    <textarea id="certifications" rows="3"
+                        placeholder="أدخل شهاداتك (مثال: ISSA, CPT, CSCS) أو الجهات المعتمَد منها..."
+                        required></textarea>
+                </div>
+
+                <!-- كلمة المرور وتأكيدها -->
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="password">كلمة المرور</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password"
+                                placeholder="••••••••" required>
+
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="confirmPassword">تأكيد كلمة المرور</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="confirmPassword"
+                                placeholder="••••••••" required>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الشروط والأحكام -->
+                <div class="form-options">
+                    <label class="terms-label">
+                        <input type="checkbox" id="acceptTerms" required>
+                        <span>أوافق على <a href="policy.html"
+                                target="_top">شروط وسياسات منصة
+                                Gym Maneger</a></span>
+                    </label>
+                </div>
+
+                <!-- زر التسجيل -->
+                <button type="submit" class="submit-btn">تقديم طلب إنشاء
+                    حساب</button>
+
+                <div class="signup-footer">
+                    لديك حساب كمدرب بالفعل؟ <a href="../index.html">تسجيل
+                        الدخول</a>
+                </div>
+
+            </form>
+        </div>
+    </body>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="sign.js"></script>
+</html>

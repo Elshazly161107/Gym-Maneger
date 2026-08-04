@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+:root {
+    /* --- الألوان الذهبية الرئيسية (Gold Palette) --- */
+    --gold-primary: #e6ac00;
+    --gold-light: #f5cb42;
+    --gold-dark: #b38600;
+    --gold-gradient: linear-gradient(135deg, #f5d061 0%, #e6ac00 50%, #997300 100%);
+    --gold-glow: 0 0 20px rgba(230, 172, 0, 0.35);
+
+    /* --- الخلفيات والأسطح الداكنة (Dark Backgrounds) --- */
+    --bg-dark: #0a0a0a;
+    /* خلفية الموقع الرئيسية */
+    --bg-surface: #121212;
+    /* خلفية الهيدر / الفوتر */
+    --bg-card: #171717;
+    /* خلفية بطاقات الاشتراكات والخدمات */
+    --bg-card-hover: #222222;
+    /* عند تحريك الماوس على البطاقات */
+
+    /* --- ألوان النصوص (Typography Colors) --- */
+    --text-primary: #ffffff;
+    /* العناوين والنصوص الرئيسية */
+    --text-secondary: #a3a3a3;
+    /* النصوص الفرعية والوصف */
+    --text-muted: #737373;
+    /* النصوص التوضيحية الباهتة */
+
+    /* --- الحدود والظلال (Borders & Shadows) --- */
+    --border-color: #262626;
+    --border-gold: rgba(230, 172, 0, 0.4);
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+    /* --- الانتقالات والسرعة (Transitions) --- */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.login-container {
+    background-color: var(--bg-card);
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 30px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+    transition: border-color var(--transition-fast);
+}
+
+.login-container:hover {
+    border-color: var(--border-gold);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-header h2 {
+    color: var(--gold-primary);
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.login-header p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.input-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.input-group input:focus {
+    border-color: var(--gold-primary);
+    box-shadow: var(--gold-glow);
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    font-size: 13px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.remember-me input {
+    accent-color: var(--gold-primary);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.forgot-password {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color var(--transition-fast);
+}
+
+.forgot-password:hover {
+    color: var(--gold-primary);
+    text-decoration: underline;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--gold-gradient);
+    color: #000000;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.submit-btn:hover {
+    box-shadow: var(--gold-glow);
+    transform: translateY(-1px);
+}
+
+.submit-btn:active {
+    transform: scale(0.99);
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.login-footer a {
+    color: var(--gold-primary);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color var(--transition-fast);
+}
+
+.login-footer a:hover {
+    color: var(--gold-light);
+    text-decoration: underline;
+}

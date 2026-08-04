@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>خطط التمارين | Gym Manager</title>
+
+        <link rel="stylesheet" href="../home/home.css">
+        <link rel="stylesheet" href="../players/players.css">
+        <link rel="stylesheet" href="workout_plans.css">
+        <link rel="icon"
+            href="../../../media/logo/png/logo-gold-transparant.png">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    </head>
+    <body>
+
+        <div class="dashboard-container">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <img src="../../../media/logo/png/logo-gold-transparant.png"
+                        alt="Gym Manager Logo">
+                    <h2>Gym <span>Manager</span></h2>
+                </div>
+
+                <nav class="sidebar-menu">
+                    <ul>
+                        <li><a href="../home/home.html"><i
+                                    class="fa-solid fa-chart-line"></i>
+                                الرئيسية</a></li>
+                        <li><a href="../players/players.html"><i
+                                    class="fa-solid fa-users"></i> إدارة
+                                اللاعبين</a></li>
+                        <li class="active"><a href="workout_plans.html"><i
+                                    class="fa-solid fa-dumbbell"></i> خطط
+                                التمارين</a></li>
+                        <li><a href="../subscriptions/subscriptions.html"><i
+                                    class="fa-solid fa-receipt"></i> الاشتراكات
+                                والمالية</a></li>
+                        <li><a href="../settings/settings.html"><i
+                                    class="fa-solid fa-gear"></i>
+                                الإعدادات</a></li>
+                    </ul>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <button id="logoutBtn" class="logout-btn">
+                        <i class="fa-solid fa-right-from-bracket"></i> تسجيل
+                        الخروج
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <header class="top-header">
+                    <div class="page-title">
+                        <h1>خطط التمارين 🏋️‍♂️</h1>
+                        <p>إعداد وإدارة الجداول التدريبية للاعبين</p>
+                    </div>
+                </header>
+
+                <section class="controls-section">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput"
+                            placeholder="ابحث باسم الخطة أو اسم اللاعب...">
+                    </div>
+
+                    <button class="btn-primary" id="openAddPlanModalBtn">
+                        <i class="fa-solid fa-plus"></i> إنشاء خطة جديدة
+                    </button>
+                </section>
+
+                <section class="table-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>اسم الخطة / اللاعب</th>
+                                <th>تاريخ البداية</th>
+                                <th>تاريخ النهاية</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="plansTableBody">
+                            <tr>
+                                <td colspan="5" class="loading-td">جاري تحميل
+                                    الخطط التدريبية...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </main>
+        </div>
+
+        <!-- Modal 1: إضافة خطة جديدة (نافذة مبسطة جداً) -->
+        <div class="modal-overlay" id="addPlanModal">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3 id="planModalTitle"><i class="fa-solid fa-dumbbell"></i>
+                        إنشاء خطة تدريبية جديدة</h3>
+                    <button class="close-modal-btn"
+                        id="closeAddPlanModalBtn">&times;</button>
+                </div>
+
+                <form id="addPlanForm" class="modal-form">
+                    <!-- 1. اختيار اللاعب -->
+                    <div class="form-group">
+                        <label for="planPlayerSelect">اختر اللاعب *</label>
+                        <select id="planPlayerSelect" required
+                            class="styled-select">
+                            <option value disabled selected>-- اختر لاعب من
+                                القائمة --</option>
+                        </select>
+                        <div id="subInfoNotice"
+                            style="display: none; margin-top: 10px; padding: 10px; border-radius: 8px; font-size: 0.88rem;"></div>
+                    </div>
+
+                    <!-- 2. اسم الخطة (اختياري/تلقائي) -->
+                    <div class="form-group">
+                        <label for="planName">اسم الخطة التدريبية *</label>
+                        <input type="text" id="planName"
+                            placeholder="مثال: جدول التضخيم الشامل" required>
+                    </div>
+
+                    <!-- 3. التواريخ التلقائية -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="planStartDate">تاريخ البداية *</label>
+                            <input type="date" id="planStartDate" required
+                                disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="planEndDate">تاريخ النهاية *</label>
+                            <input type="date" id="planEndDate" required
+                                disabled>
+                        </div>
+                    </div>
+
+                    <div
+                        style="background: rgba(234, 179, 8, 0.08); border: 1px dashed #eab308; padding: 10px 14px; border-radius: 8px; font-size: 0.85rem; color: #eab308; margin-top: 5px;">
+                        <i class="fa-solid fa-circle-info"></i> بعد حفظ الخطة،
+                        ستنتقل لجدول الأيام لتحديد التمارين يدوياً أو اختيار
+                        قالب جاهز بنقرة زر.
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary"
+                            id="cancelAddPlanModalBtn">إلغاء</button>
+                        <button type="submit" class="btn-primary"
+                            id="savePlanBtn">الانتقال للتمارين <i
+                                class="fa-solid fa-arrow-left"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal 2: واجهة الـ 7 بلوكات وقوالب التمارين الشاملة -->
+        <div class="modal-overlay" id="detailsModal">
+            <div class="modal-card modal-large">
+                <div class="modal-header">
+                    <h3 id="detailsModalTitle"><i
+                            class="fa-solid fa-calendar-week"></i> جدول التمارين
+                        الأسبوعي</h3>
+                    <button class="close-modal-btn"
+                        id="closeDetailsModalBtn">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="currentActivePlanId">
+
+                    <!-- شريط القوالب والتصفية -->
+                    <div class="plan-toolbar">
+                        <div class="toolbar-item">
+                            <label for="filterWeekSelect"><i
+                                    class="fa-solid fa-layer-group"></i>
+                                <strong>عرض الأسبوع:</strong></label>
+                            <select id="filterWeekSelect" class="styled-select">
+                                <option value="1">الأسبوع 1</option>
+                                <option value="2">الأسبوع 2</option>
+                                <option value="3">الأسبوع 3</option>
+                                <option value="4">الأسبوع 4</option>
+                            </select>
+                        </div>
+
+                        <!-- قوالب احترافية متكاملة -->
+                        <div class="toolbar-item presets-group">
+                            <span><i
+                                    class="fa-solid fa-wand-magic-sparkles"></i>
+                                <strong>تطبيق قالب متكامل:</strong></span>
+                            <button type="button" class="preset-btn"
+                                onclick="applyPresetToCurrentWeek('PPL_6DAYS')">Push
+                                Pull Legs (6 أيام)</button>
+                            <button type="button" class="preset-btn"
+                                onclick="applyPresetToCurrentWeek('ARNOLD_SPLIT')">Arnold
+                                Split (6 أيام)</button>
+                            <button type="button" class="preset-btn"
+                                onclick="applyPresetToCurrentWeek('UPPER_LOWER')">Upper
+                                Lower (4 أيام)</button>
+                            <button type="button" class="preset-btn"
+                                onclick="applyPresetToCurrentWeek('FULL_BODY')">Full
+                                Body (3 أيام)</button>
+                        </div>
+                    </div>
+
+                    <hr class="divider">
+
+                    <!-- شبكة الـ 7 بلوكات -->
+                    <div class="days-grid" id="daysGrid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 3: نافذة إدخال تمرين يدوياً -->
+        <div class="modal-overlay" id="exerciseFormModal">
+            <div class="modal-card modal-sm">
+                <div class="modal-header">
+                    <h3 id="exModalTitle"><i class="fa-solid fa-plus"></i> إضافة
+                        تمرين</h3>
+                    <button class="close-modal-btn"
+                        id="closeExModalBtn">&times;</button>
+                </div>
+                <form id="singleExerciseForm" class="modal-form">
+                    <input type="hidden" id="modalTargetDay">
+                    <input type="hidden" id="modalEditingDetailId">
+
+                    <div class="form-group">
+                        <label for="exSelect">اختر التمرين *</label>
+                        <select id="exSelect" required class="styled-select">
+                            <!-- سيتم تعبئة التمارين تلقائياً عبر الـ JS -->
+                        </select>
+                    </div>
+
+                    <!-- حقل إضافي يظهر فقط عند اختيار "تمرين آخر" -->
+                    <div class="form-group" id="customExGroup"
+                        style="display: none; margin-top: 10px;">
+                        <label for="customExName">اسم التمرين الخارجي *</label>
+                        <input type="text" id="customExName"
+                            placeholder="اكتب اسم التمرين..."
+                            class="styled-input">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="exSets">المجموعات (Sets)</label>
+                            <input type="number" id="exSets" value="3" min="1"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="exReps">التكرارات (Reps)</label>
+                            <input type="text" id="exReps" value="10-12"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exRest">فترة الراحة (بالثواني)</label>
+                        <input type="number" id="exRest" value="60">
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary"
+                            id="cancelExModalBtn">إلغاء</button>
+                        <button type="submit" class="btn-primary"
+                            id="saveSingleExBtn">حفظ التمرين</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script
+            src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="workout_plans.js"></script>
+    </body>
+</html>

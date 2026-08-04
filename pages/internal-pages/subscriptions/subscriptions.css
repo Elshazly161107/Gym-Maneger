@@ -1,0 +1,56 @@
+/* توسيع النافذة المنبثقة للتفاصيل */
+.modal-card.modal-large {
+    max-width: 850px;
+}
+
+/* نموذج إضافة التمرين السريع */
+.exercise-inline-form {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    background-color: #222226;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.exercise-inline-form .form-group {
+    flex: 1;
+    min-width: 100px;
+}
+
+.exercise-inline-form .form-group.flex-2 {
+    flex: 2;
+    min-width: 160px;
+}
+
+.btn-sm {
+    padding: 10px 16px;
+    height: 42px;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid #27272a;
+    margin: 20px 0;
+}
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.status-badge.active {
+    background-color: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+    border: 1px solid #22c55e;
+}
+
+.status-badge.expired {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid #ef4444;
+}

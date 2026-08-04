@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>إدارة اللاعبين | Gym Manager</title>
+
+        <link rel="stylesheet" href="../home/home.css">
+        <link rel="stylesheet" href="players.css">
+        <link rel="icon"
+            href="../../../media/logo/png/logo-gold-transparant.png">
+
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    </head>
+    <body>
+
+        <div class="dashboard-container">
+            <!-- القائمة الجانبية Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <img src="../../../media/logo/png/logo-gold-transparant.png"
+                        alt="Gym Manager Logo">
+                    <h2>Gym <span>Manager</span></h2>
+                </div>
+
+                <nav class="sidebar-menu">
+                    <ul>
+                        <li><a href="../home/home.html"><i
+                                    class="fa-solid fa-chart-line"></i>
+                                الرئيسية</a></li>
+                        <li class="active"><a href="players.html"><i
+                                    class="fa-solid fa-users"></i> إدارة
+                                اللاعبين</a></li>
+                        <li><a href="../workout_plans/workout_plans.html"><i
+                                    class="fa-solid fa-dumbbell"></i> خطط
+                                التمارين</a></li>
+                        <li><a href="../subscriptions/subscriptions.html"><i
+                                    class="fa-solid fa-receipt"></i> الاشتراكات
+                                والمالية</a></li>
+                        <li><a href="../settings/settings.html"><i
+                                    class="fa-solid fa-gear"></i>
+                                الإعدادات</a></li>
+                    </ul>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <button id="logoutBtn" class="logout-btn">
+                        <i class="fa-solid fa-right-from-bracket"></i> تسجيل
+                        الخروج
+                    </button>
+                </div>
+            </aside>
+
+            <!-- المحتوى الرئيسي Main Content -->
+            <main class="main-content">
+                <header class="top-header">
+                    <div class="page-title">
+                        <h1>إدارة اللاعبين 🏋️‍♂️</h1>
+                        <p>متابعة وتحديث بيانات الأبطال واللاعبين المسجلين
+                            لديك</p>
+                    </div>
+                </header>
+
+                <!-- أدوات التحكم والبحث -->
+                <section class="controls-section">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput"
+                            placeholder="ابحث باسم اللاعب أو رقم الهاتف...">
+                    </div>
+
+                    <button class="btn-primary" id="openAddModalBtn">
+                        <i class="fa-solid fa-user-plus"></i> إضافة لاعب جديد
+                    </button>
+                </section>
+
+                <!-- جدول عرض اللاعبين -->
+                <section class="table-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>الاسم الكامل</th>
+                                <th>رقم الهاتف</th>
+                                <th>الجنس</th>
+                                <th>الهدف الرياضي</th>
+                                <th>تاريخ الانضمام</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="playersTableBody">
+                            <tr>
+                                <td colspan="7" class="loading-td">جاري تحميل
+                                    قائمة اللاعبين...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Modals: نافذة إضافة وتعديل لاعب -->
+        <div class="modal-overlay" id="addPlayerModal">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3 id="modalTitle"><i class="fa-solid fa-user-plus"></i>
+                        إضافة لاعب جديد</h3>
+                    <button class="close-modal-btn"
+                        id="closeAddModalBtn">&times;</button>
+                </div>
+
+                <form id="addPlayerForm" class="modal-form">
+                    <div class="form-group">
+                        <label for="playerName">اسم اللاعب الكامل *</label>
+                        <input type="text" id="playerName"
+                            placeholder="مثال: أحمد محمد" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="playerPhone">رقم الهاتف /
+                                الواتساب</label>
+                            <input type="tel" id="playerPhone"
+                                placeholder="010xxxxxxxx">
+                        </div>
+                        <div class="form-group">
+                            <label for="playerGender">الجنس *</label>
+                            <select id="playerGender" required>
+                                <option value disabled
+                                    selected>--اختر--</option>
+                                <option value="ذكر">ذكر</option>
+                                <option value="أنثى">أنثى</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="playerGoal">الهدف الرياضي</label>
+
+                            <select id="playerGoal" required>
+                                <option value disabled selected>--اختر نوع هدفك
+                                    الرياضي--</option>
+                                <option value="تضخيم">تضخيم</option>
+                                <option value="تنشيف">تنشيف</option>
+                                <option value="إعادة تشكيل الجسم">إعادة تشكيل
+                                    الجسم</option>
+                                <option value="التأهيل بعد الإصابات">التأهيل بعد
+                                    الإصابات</option>
+                                <option value="الصحة العامة والوقاية">الصحة
+                                    العامة والوقاية</option>
+                                <option value="تحسين اللياقة والتحمل">تحسين
+                                    اللياقة والتحمل</option>
+                                <option value="الإعداد الرياضي الخاص">الإعداد
+                                    الرياضي الخاص</option>
+                            </select>
+
+                            <select id="finalGoal">
+
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="playerBirthDate">تاريخ الميلاد</label>
+                            <input type="date" id="playerBirthDate">
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary"
+                            id="cancelAddModalBtn">إلغاء</button>
+                        <button type="submit" class="btn-primary"
+                            id="savePlayerBtn">حفظ البيانات</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- المكتبات الجافاسكريبت -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="players.js"></script>
+    </body>
+</html>

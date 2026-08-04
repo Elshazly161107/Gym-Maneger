@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>الاشتراكات والمالية | Gym Manager</title>
+
+        <link rel="stylesheet" href="../home/home.css">
+        <link rel="stylesheet" href="../players/players.css">
+        <link rel="stylesheet" href="../workout_plans/workout_plans.css">
+        <link rel="icon"
+            href="../../../media/logo/png/logo-gold-transparant.png">
+
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    </head>
+    <body>
+
+        <div class="dashboard-container">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <img src="../../../media/logo/png/logo-gold-transparant.png"
+                        alt="Gym Manager Logo">
+                    <h2>Gym <span>Manager</span></h2>
+                </div>
+
+                <nav class="sidebar-menu">
+                    <ul>
+                        <li><a href="../home/home.html"><i
+                                    class="fa-solid fa-chart-line"></i>
+                                الرئيسية</a></li>
+                        <li><a href="../players/players.html"><i
+                                    class="fa-solid fa-users"></i> إدارة
+                                اللاعبين</a></li>
+                        <li><a href="../workout_plans/workout_plans.html"><i
+                                    class="fa-solid fa-dumbbell"></i> خطط
+                                التمارين</a></li>
+                        <li class="active"><a href="subscriptions.html"><i
+                                    class="fa-solid fa-receipt"></i> الاشتراكات
+                                والمالية</a></li>
+                        <li><a href="../settings/settings.html"><i
+                                    class="fa-solid fa-gear"></i>
+                                الإعدادات</a></li>
+                    </ul>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <button id="logoutBtn" class="logout-btn">
+                        <i class="fa-solid fa-right-from-bracket"></i> تسجيل
+                        الخروج
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <header class="top-header">
+                    <div class="page-title">
+                        <h1>الاشتراكات والمالية 💰</h1>
+                        <p>متابعة الدفعات المالية وإدارة اشتراكات اللاعبين</p>
+                    </div>
+                </header>
+
+                <!-- كروت الإحصائيات السريعة للمالية -->
+                <section class="stats-grid"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 25px;">
+                    <div class="stat-card"
+                        style="background-color: #18181b; padding: 20px; border-radius: 12px; border: 1px solid #27272a;">
+                        <span style="color: #a1a1aa; font-size: 0.9rem;">إجمالي
+                            دخل الشهر</span>
+                        <h2 id="totalIncome" style="color: #eab308;">0 ج.م</h2>
+                    </div>
+                    <div class="stat-card"
+                        style="background-color: #18181b; padding: 20px; border-radius: 12px; border: 1px solid #27272a;">
+                        <span
+                            style="color: #a1a1aa; font-size: 0.9rem;">الاشتراكات
+                            النشطة</span>
+                        <h2 id="activeSubsCount" style="color: #22c55e;">0</h2>
+                    </div>
+                    <div class="stat-card"
+                        style="background-color: #18181b; padding: 20px; border-radius: 12px; border: 1px solid #27272a;">
+                        <span
+                            style="color: #a1a1aa; font-size: 0.9rem;">اشتراكات
+                            انتهت/توشك</span>
+                        <h2 id="expiredSubsCount" style="color: #ef4444;">0</h2>
+                    </div>
+                </section>
+
+                <!-- أدوات التحكم والبحث -->
+                <section class="controls-section">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput"
+                            placeholder="ابحث باسم اللاعب...">
+                    </div>
+
+                    <button class="btn-primary" id="openAddSubModalBtn">
+                        <i class="fa-solid fa-plus"></i> تسجيل اشتراك جديد
+                    </button>
+                </section>
+
+                <!-- جدول الاشتراكات -->
+                <section class="table-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>اسم اللاعب</th>
+                                <th>المبلغ</th>
+                                <th>تاريخ البداية</th>
+                                <th>تاريخ النهاية</th>
+                                <th>طريقة الدفع</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subsTableBody">
+                            <tr>
+                                <td colspan="7" class="loading-td">جاري تحميل
+                                    سجل الاشتراكات...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </main>
+        </div>
+
+        <!-- Modal: إضافة أو تعديل اشتراك -->
+        <div class="modal-overlay" id="addSubModal">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3 id="subModalTitle"><i
+                            class="fa-solid fa-file-invoice-dollar"></i> تسجيل
+                        اشتراك جديد</h3>
+                    <button class="close-modal-btn"
+                        id="closeAddSubModalBtn">&times;</button>
+                </div>
+
+                <form id="addSubForm" class="modal-form">
+                    <div class="form-group">
+                        <label for="subPlayerSelect">اختر اللاعب *</label>
+                        <select id="subPlayerSelect" required>
+                            <option value disabled selected>-- اختر لاعب من
+                                القائمة --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="subAmount">مبلغ الاشتراك (ج.م) *</label>
+                            <input type="number" id="subAmount"
+                                placeholder="مثال: 500" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subPaymentMethod">طريقة الدفع</label>
+                            <select id="subPaymentMethod">
+                                <option value disabled selected>--اختر
+                                    طريقة الدفع--</option>
+                                <option value="نقد">نقد</option>
+                                <option value="فيزا">فيزا</option>
+                                <option value="محفظة الكترونيه">محفظة
+                                    الكترونيه</option>
+                                <option value="تحويل بنكي">تحويل بنكي</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="subStartDate">تاريخ البداية *</label>
+                            <input type="date" id="subStartDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subEndDate">تاريخ النهاية *</label>
+                            <input type="date" id="subEndDate" required>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary"
+                            id="cancelAddSubModalBtn">إلغاء</button>
+                        <button type="submit" class="btn-primary"
+                            id="saveSubBtn">حفظ الاشتراك</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Scripts -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="subscriptions.js"></script>
+    </body>
+</html>

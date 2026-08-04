@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>الرئيسية | Gym Maneger</title>
+        <link rel="stylesheet" href="home.css">
+        <link rel="icon" href="../media/logo/png/logo-gold-transparant.png">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+            integrity="sha512-p1A9B6...etc..." crossorigin="anonymous"
+            referrerpolicy="no-referrer" />
+    </head>
+    <body>
+        <div class="dashboard-container">
+
+            <!-- الشريط الجانبي (Sidebar) -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>gym <span>maneger</span></h2>
+                    <img src="../../../media/logo/png/logo-gold-transparant.png"
+                        alt>
+                </div>
+
+                <nav class="sidebar-menu">
+                    <ul>
+                        <li class="active">
+                            <a href="home.html"><i
+                                    class="fa-solid fa-chart-line"></i>
+                                <span>الرئيسية</span></a>
+                        </li>
+                        <li>
+                            <a href="../players/players.html"><i
+                                    class="fa-solid fa-users"></i> <span>إدارة
+                                    اللاعبين</span></a>
+                        </li>
+                        <li>
+                            <a href="../workout_plans/workout_plans.html"><i
+                                    class="fa-solid fa-dumbbell"></i>
+                                <span>خطط التمارين</span></a>
+                        </li>
+                        <li>
+                            <a href="../subscriptions/subscriptions.html"><i
+                                    class="fa-solid fa-file-invoice-dollar"></i>
+                                <span>الاشتراكات والمالية</span></a>
+                        </li>
+                        <li>
+                            <a href="../settings/settings.html"><i
+                                    class="fa-solid fa-gear"></i>
+                                <span>الإعدادات</span></a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <button id="logoutBtn" class="logout-btn">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>تسجيل الخروج</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- المحتوى الرئيسي (Main Content) -->
+            <main class="main-content">
+
+                <!-- الهيدر العلوي (Header) -->
+                <header class="top-header">
+                    <div class="welcome-text">
+                        <h1>أهلاً بك، <span id="trainerName">كابتن...</span>
+                            👋</h1>
+                        <p>إليك نظرة عامة على نشاطك وأبطالك اليوم.</p>
+                    </div>
+
+                    <div class="header-actions">
+                        <div class="user-profile">
+                            <i class="fa-solid fa-user-ninja profile-icon"></i>
+                            <div class="user-info">
+                                <span id="headerTrainerName"
+                                    class="name">المدرب</span>
+                                <span class="role">مدرب معتمد</span>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- كروت الإحصائيات (Stat Cards) -->
+                <section class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon gold">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>إجمالي اللاعبين</h3>
+                            <p class="stat-number" id="totalPlayersCount">0</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>الاشتراكات النشطة</h3>
+                            <p class="stat-number"
+                                id="activeSubscriptionsCount">0</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-dumbbell"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>الخطط التدريبية</h3>
+                            <p class="stat-number" id="activePlansCount">0</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-sack-dollar"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>أرباح الشهر</h3>
+                            <p class="stat-number" id="monthlyRevenue">0 ج.م</p>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- أقسام الإجراءات السريعة والجداول -->
+                <section class="dashboard-tables">
+
+                    <!-- جدول أحدث اللاعبين -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-user-plus"></i> أحدث
+                                اللاعبين المضافين</h2>
+                            <a href="../players/players.html"
+                                class="view-all">عرض الكل</a>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>اسم اللاعب</th>
+                                        <th>الهاتف</th>
+                                        <th>الهدف الرياضي</th>
+                                        <th>تاريخ الانضمام</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentPlayersTable">
+                                    <tr>
+                                        <td colspan="4" class="loading-td">جاري
+                                            تحميل البيانات...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- قائمة التنبيهات والاشتراكات الموشكة على الانتهاء -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-clock-rotate-left"></i>
+                                اشتراكات تنتهي قريباً</h2>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>اللاعب</th>
+                                        <th>تاريخ الانتهاء</th>
+                                        <th>الحالة</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="expiringSubscriptionsTable">
+                                    <tr>
+                                        <td colspan="3" class="loading-td">جاري
+                                            تحميل البيانات...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </section>
+
+            </main>
+        </div>
+    </body>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="home.js"></script>
+</html>

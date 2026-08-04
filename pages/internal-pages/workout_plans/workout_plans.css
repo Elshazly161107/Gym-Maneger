@@ -1,0 +1,271 @@
+/* توسيع النافذة المنبثقة للتفاصيل */
+.modal-card.modal-large {
+    max-width: 850px;
+}
+
+/* نموذج إضافة التمرين السريع */
+.exercise-inline-form {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    background-color: #222226;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.exercise-inline-form .form-group {
+    flex: 1;
+    min-width: 100px;
+}
+
+.exercise-inline-form .form-group.flex-2 {
+    flex: 2;
+    min-width: 160px;
+}
+
+.btn-sm {
+    padding: 10px 16px;
+    height: 42px;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid #27272a;
+    margin: 20px 0;
+}
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.status-badge.active {
+    background-color: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+    border: 1px solid #22c55e;
+}
+
+.status-badge.expired {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid #ef4444;
+}
+
+/* توسيع النافذة المنبثقة للتفاصيل */
+.modal-card.modal-large {
+    max-width: 1100px;
+    width: 95%;
+}
+
+.modal-card.modal-sm {
+    max-width: 450px;
+}
+
+/* شريط الأدوات العلوي */
+.plan-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: #18181b;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: 1px solid #27272a;
+}
+
+.toolbar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.styled-select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: #27272a;
+    color: #fff;
+    border: 1px solid #3f3f46;
+    outline: none;
+}
+
+.presets-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.preset-btn {
+    background: rgba(234, 179, 8, 0.12);
+    color: #facc15;
+    border: 1px solid rgba(234, 179, 8, 0.4);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.preset-btn:hover {
+    background: #eab308;
+    color: #000;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid #27272a;
+    margin: 18px 0;
+}
+
+/* شبكة الـ 7 بلوكات للأيام */
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    max-height: 65vh;
+    overflow-y: auto;
+    padding-left: 5px;
+}
+
+/* كارت اليوم (البلوك) */
+.day-card {
+    background-color: #18181b;
+    border: 1px solid #27272a;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+
+.day-card:hover {
+    border-color: #3f3f46;
+}
+
+.day-card-header {
+    background-color: #27272a;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.day-card-header h4 {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #f4f4f5;
+}
+
+.add-ex-btn {
+    background: #eab308;
+    color: #000;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-ex-btn:hover {
+    opacity: 0.9;
+}
+
+.day-card-body {
+    padding: 12px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 120px;
+}
+
+/* كارت التمرين المضاف داخل اليوم */
+.ex-item {
+    background: #27272a;
+    padding: 8px 12px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-right: 3px solid #eab308;
+}
+
+.ex-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.ex-title {
+    font-size: 0.88rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.ex-meta {
+    font-size: 0.75rem;
+    color: #a1a1aa;
+}
+
+.ex-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.btn-icon {
+    background: transparent;
+    border: none;
+    color: #a1a1aa;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.btn-icon:hover {
+    color: #ef4444;
+}
+
+.btn-icon.edit-ic:hover {
+    color: #38bdf8;
+}
+
+.empty-day-msg {
+    text-align: center;
+    color: #71717a;
+    font-size: 0.82rem;
+    margin: auto;
+}
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.status-badge.active {
+    background-color: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+    border: 1px solid #22c55e;
+}
+
+.status-badge.expired {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid #ef4444;
+}
+
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: left 15px center;
+    background-size: 12px auto;
+    padding-left: 35px;
+    padding-right: 15px;
+}

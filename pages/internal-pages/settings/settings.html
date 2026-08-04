@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>الإعدادات | Gym Manager</title>
+
+        <link rel="stylesheet" href="../home/home.css">
+        <link rel="stylesheet" href="../players/players.css">
+        <link rel="stylesheet" href="settings.css">
+        <link rel="icon"
+            href="../../../media/logo/png/logo-gold-transparant.png">
+
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    </head>
+    <body>
+
+        <div class="dashboard-container">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <img src="../../../media/logo/png/logo-gold-transparant.png"
+                        alt="Gym Manager Logo">
+                    <h2>Gym <span>Manager</span></h2>
+                </div>
+
+                <nav class="sidebar-menu">
+                    <ul>
+                        <li><a href="../home/home.html"><i
+                                    class="fa-solid fa-chart-line"></i>
+                                الرئيسية</a></li>
+                        <li><a href="../players/players.html"><i
+                                    class="fa-solid fa-users"></i> إدارة
+                                اللاعبين</a></li>
+                        <li><a href="../workout_plans/workout_plans.html"><i
+                                    class="fa-solid fa-dumbbell"></i> خطط
+                                التمارين</a></li>
+                        <li><a href="../subscriptions/subscriptions.html"><i
+                                    class="fa-solid fa-receipt"></i> الاشتراكات
+                                والمالية</a></li>
+                        <li class="active"><a href="settings.html"><i
+                                    class="fa-solid fa-gear"></i>
+                                الإعدادات</a></li>
+                    </ul>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <button id="logoutBtn" class="logout-btn">
+                        <i class="fa-solid fa-right-from-bracket"></i> تسجيل
+                        الخروج
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <header class="top-header">
+                    <div class="page-title">
+                        <h1>إعدادات الحساب ⚙️</h1>
+                        <p>إدارة ملفك الشخصي وأمان الحساب</p>
+                    </div>
+                </header>
+
+                <div class="settings-grid">
+                    <!-- قسم 1: الملف الشخصي -->
+                    <section class="table-card settings-card">
+                        <h3><i class="fa-solid fa-user-gear"></i> البيانات
+                            الشخصية</h3>
+                        <hr class="divider">
+                        <form id="profileForm" class="modal-form">
+                            <div class="form-group">
+                                <label for="trainerEmail">البريد الإلكتروني (غير
+                                    قابل للتعديل)</label>
+                                <input type="email" id="trainerEmail" disabled
+                                    style="opacity: 0.6; cursor: not-allowed;">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="trainerName">الاسم الكامل *</label>
+                                <input type="text" id="trainerName"
+                                    placeholder="اسم المدرب" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="trainerPhone">رقم الهاتف /
+                                    الواتساب</label>
+                                <input type="text" id="trainerPhone"
+                                    placeholder="01xxxxxxxxx">
+                            </div>
+
+                            <button type="submit" class="btn-primary"
+                                id="saveProfileBtn">
+                                <i class="fa-solid fa-floppy-disk"></i> حفظ
+                                التغيرات
+                            </button>
+                        </form>
+                    </section>
+
+                    <!-- قسم 2: أمان الحساب (تغيير كلمة المرور) -->
+                    <section class="table-card settings-card">
+                        <h3><i class="fa-solid fa-shield-halved"></i> الأمان
+                            وكلمة المرور</h3>
+                        <hr class="divider">
+                        <form id="passwordForm" class="modal-form">
+
+                            <!-- حقل كلمة المرور الحالية لمنع التغيير المباشر دون صلاحية -->
+                            <div class="form-group">
+                                <label for="currentPassword">كلمة المرور الحالية
+                                    *</label>
+                                <input type="password" id="currentPassword"
+                                    placeholder="••••••••" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="newPassword">كلمة المرور الجديدة
+                                    *</label>
+                                <input type="password" id="newPassword"
+                                    placeholder="••••••••" minlength="6"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirmPassword">تأكيد كلمة المرور
+                                    الجديدة *</label>
+                                <input type="password" id="confirmPassword"
+                                    placeholder="••••••••" minlength="6"
+                                    required>
+                            </div>
+
+                            <button type="submit" class="btn-primary"
+                                id="savePasswordBtn">
+                                <i class="fa-solid fa-key"></i> تحديث كلمة
+                                المرور
+                            </button>
+                        </form>
+                    </section>
+                </div>
+            </main>
+        </div>
+
+        <!-- Scripts -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="settings.js"></script>
+    </body>
+</html>
