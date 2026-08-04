@@ -57,7 +57,7 @@ async function loadPlayers() {
 }
 
 // -------------------------------------------------------------
-// 2. رسم عناصر الجدول في HTML
+// 2. رسم عناصر الجدول في HTML (إخفاء زر الحساب لو مضاف مسبقاً)
 // -------------------------------------------------------------
 function renderPlayersTable(playersList) {
   const tableBody = document.getElementById("playersTableBody");
@@ -75,6 +75,9 @@ function renderPlayersTable(playersList) {
 
       const displaySerial = player.serial_number || "-";
 
+      // التحقق مما إذا كان للحساب إيميل وباسورد مسبقاً
+      const hasAccount = player.account_email && player.account_password;
+
       return `
             <tr>
                 <td><span class="serial-badge">${displaySerial}</span></td>
@@ -85,9 +88,13 @@ function renderPlayersTable(playersList) {
                 <td>${joinDate}</td>
                 <td>
                     <div class="actions-btns">
-                        <button class="action-btn account-btn" onclick="generatePlayerAccount('${player.player_id}')" title="إنشاء وإرسال حساب اللاعب عبر WhatsApp">
-                            <i class="fa-solid fa-key"></i>
-                        </button>
+                        ${
+                          !hasAccount
+                            ? `<button class="action-btn account-btn" onclick="generatePlayerAccount('${player.player_id}')" title="إنشاء وإرسال حساب اللاعب عبر WhatsApp">
+                                  <i class="fa-solid fa-key"></i>
+                               </button>`
+                            : ""
+                        }
                         <button class="action-btn edit" onclick="openEditPlayerModal('${player.player_id}')" title="تعديل">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </button>
@@ -281,53 +288,83 @@ function getGoalValue() {
   }
 }
 
+// دالة مساعدة لتشفير النص باستخدام SHA-256
+async function hashPassword(plainPassword) {
+  const encoder = new TextEncoder();
+  const data = encoder.encode(plainPassword);
+  const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 // -------------------------------------------------------------
-// 3. إنشاء حساب للاعب وتجهيز رسالة الواتساب 💬
+// 3. إنشاء حساب للاعب، إرساله عبر WhatsApp، ثم تشفير الباسورد وحفظه
 // -------------------------------------------------------------
 async function generatePlayerAccount(playerId) {
   const player = allPlayers.find((p) => p.player_id === playerId);
   if (!player) return;
 
-  const serial = player.serial_number || getNextSerialNumber();
+  // إذا كان الحساب مضافاً مسبقاً، ننهي العملية
+  if (player.account_email && player.account_password) {
+    alert("تم إنشاء حساب لهذا اللاعب وإرساله مسبقاً!");
+    return;
+  }
+
+  // 1. توليد البيانات العشوائية للنص الصريح
   const englishName = slugifyArabicName(player.full_name) || "player";
   const uniqueTag = playerId
     ? String(playerId).slice(-4)
     : Date.now().toString().slice(-4);
 
   const generatedEmail = `${englishName}.${uniqueTag}@gymmanager.com`;
-  const generatedPassword = `Gym@${Math.floor(100000 + Math.random() * 900000)}`;
+  const rawPassword = `Gym@${Math.floor(100000 + Math.random() * 900000)}`;
+  const serial = player.serial_number || getNextSerialNumber();
 
-  try {
-    await supabaseClient
-      .from("players")
-      .update({
-        account_email: generatedEmail,
-        account_password: generatedPassword,
-        serial_number: serial,
-      })
-      .eq("player_id", playerId);
-  } catch (err) {
-    console.warn("تنبيه أثناء حفظ بيانات الحساب:", err.message);
-  }
-
-  const whatsappMessage = `أهلاً بك يا كابتن *${player.full_name}* 🏋️‍♂️\n\n🆔 *الرقم التعريفي:* ${serial}\n📧 *البريد الإلكتروني:* ${generatedEmail}\n🔑 *كلمة السر:* ${generatedPassword}\n\nرابط تسجيل الدخول:\nhttps://your-gym-app.com/login`;
+  // 2. إعداد رسالة الواتساب بالباسورد الصريح قبل التشفير
+  const whatsappMessage = `أهلاً بك يا كابتن *${player.full_name}* 🏋️‍♂️\n\n🆔 *الرقم التعريفي:* ${serial}\n📧 *البريد الإلكتروني:* ${generatedEmail}\n🔑 *كلمة السر:* ${rawPassword}\n\nرابط تسجيل الدخول:\nhttps://your-gym-app.com/login`;
 
   let phone = player.phone ? player.phone.trim().replace(/\D/g, "") : "";
-
   if (phone.startsWith("01")) {
     phone = "2" + phone;
   }
 
-  if (phone) {
-    const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(whatsappMessage)}`;
-    window.open(whatsappUrl, "_blank");
-  } else {
-    navigator.clipboard.writeText(
-      `السيريال: ${serial}\nالبريد: ${generatedEmail}\nالباسورد: ${generatedPassword}`,
-    );
-    alert(
-      `تم إنشاء الحساب بنجاح!\n\nالسيريال: ${serial}\nالبريد: ${generatedEmail}\nالباسورد: ${generatedPassword}\n\n(تم نسخ البيانات للحافظة لعدم وجود رقم هاتف للاعب)`,
-    );
+  try {
+    // 3. تشفير كلمة السر قبل الحفظ في قاعدة البيانات
+    const hashedPassword = await hashPassword(rawPassword);
+
+    // 4. حفظ الإيميل والباسورد المشفر والسيريال في Supabase
+    const { error } = await supabaseClient
+      .from("players")
+      .update({
+        account_email: generatedEmail,
+        account_password: hashedPassword, // يتم حفظ النسخة المشفرة فقط
+        serial_number: serial,
+      })
+      .eq("player_id", playerId);
+
+    if (error) throw error;
+
+    // 5. تحديث البيانات محلياً وإخفاء المفتاح فوراً عبر إعادت الرسم
+    player.account_email = generatedEmail;
+    player.account_password = hashedPassword;
+    player.serial_number = serial;
+    renderPlayersTable(allPlayers);
+
+    // 6. فتح الواتساب أو نسخ البيانات
+    if (phone) {
+      const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(whatsappMessage)}`;
+      window.open(whatsappUrl, "_blank");
+    } else {
+      navigator.clipboard.writeText(
+        `السيريال: ${serial}\nالبريد: ${generatedEmail}\nالباسورد: ${rawPassword}`,
+      );
+      alert(
+        `بيانات الحساب:\n\nالسيريال: ${serial}\nالبريد: ${generatedEmail}\nالباسورد: ${rawPassword}\n\n(تم نسخ البيانات للحافظة لعدم وجود رقم هاتف للاعب)`,
+      );
+    }
+  } catch (err) {
+    console.error("خطأ أثناء حفظ بيانات الحساب:", err.message);
+    alert("حدث خطأ أثناء حفظ بيانات الحساب الجديدة: " + err.message);
   }
 }
 

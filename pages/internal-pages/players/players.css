@@ -105,6 +105,11 @@ input[type="number"] {
     border-bottom: 1px solid #27272a;
 }
 
+.data-table th:not(:first-child),
+.data-table td:not(:first-child) {
+    border-right: 1px solid #27272a;
+}
+
 .data-table th {
     background-color: #1f1f23;
     color: #a1a1aa;

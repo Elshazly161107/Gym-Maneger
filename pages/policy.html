@@ -161,7 +161,11 @@
             </main>
 
         </div>
-
+        <script>
+            document.addEventListener('contextmenu', function (e) {
+                e.preventDefault();
+            });
+        </script>
         <script>
             document.addEventListener("DOMContentLoaded", () => {
             const tabBtns = document.querySelectorAll(".tab-btn");
