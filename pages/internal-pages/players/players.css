@@ -166,6 +166,7 @@ input[type="number"] {
     opacity: 0;
     pointer-events: none;
     transition: 0.3s ease;
+    padding: 15px;
 }
 
 .modal-overlay.active {
@@ -181,6 +182,8 @@ input[type="number"] {
     border-radius: 16px;
     padding: 20px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    max-height: 90vh;
+    overflow-y: auto;
 }
 
 .modal-header {
@@ -261,4 +264,153 @@ select {
 
 #finalGoal {
     margin-top: 10px;
+}
+
+/* ==========================================
+   التجاوب للشاشات الصغيرة (Media Queries)
+   ========================================== */
+@media (max-width: 768px) {
+    .controls-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .btn-primary {
+        justify-content: center;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 12px 10px;
+        white-space: nowrap;
+    }
+}
+
+/* ==========================================
+   التجاوب للشاشات الصغيرة (Media Queries)
+   ========================================== */
+@media (max-width: 768px) {
+    .controls-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .btn-primary {
+        justify-content: center;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 12px 10px;
+        white-space: nowrap;
+    }
+
+    /* ----------------------------------------------------
+       إخفاء الأعمدة (الخلية 3، 4، 5) على الشاشات الصغيرة
+       [3: الجنس | 4: الهدف الرياضي | 5: تاريخ الانضمام]
+       ---------------------------------------------------- */
+    .data-table th:nth-child(4),
+    .data-table td:nth-child(4) {
+        display: none;
+        /* إخفاء الخلية الرابعة (الهدف الرياضي) */
+    }
+
+    /* إذا أردت إخفاء الخلية الثالثة (الجنس) أيضاً فك التعليق عن السطرين القادمين: */
+
+    .data-table th:nth-child(5),
+    .data-table td:nth-child(5) {
+        display: none;
+    }
+
+
+    /* إذا أردت إخفاء الخلية الخامسة (تاريخ الانضمام) فك التعليق عن السطرين القادمين: */
+    /*
+    .data-table th:nth-child(5),
+    .data-table td:nth-child(5) {
+        display: none;
+    }
+    */
+
+    .data-table th:last-child,
+    .data-table td:last-child {
+        display: flex !important;
+    }
+}
+
+@media (max-width: 560px) {
+    .controls-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .btn-primary {
+        justify-content: center;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 12px 10px;
+        white-space: nowrap;
+    }
+
+    /* ----------------------------------------------------
+       إخفاء الأعمدة (الخلية 3، 4، 5) على الشاشات الصغيرة
+       [3: الجنس | 4: الهدف الرياضي | 5: تاريخ الانضمام]
+       ---------------------------------------------------- */
+    .data-table th:nth-child(4),
+    .data-table td:nth-child(4) {
+        display: none;
+        /* إخفاء الخلية الرابعة (الهدف الرياضي) */
+    }
+
+    /* إذا أردت إخفاء الخلية الثالثة (الجنس) أيضاً فك التعليق عن السطرين القادمين: */
+
+    .data-table th:nth-child(5),
+    .data-table td:nth-child(5) {
+        display: none;
+    }
+
+
+    /* إذا أردت إخفاء الخلية الخامسة (تاريخ الانضمام) فك التعليق عن السطرين القادمين: */
+
+    .data-table th:nth-child(6),
+    .data-table td:nth-child(6) {
+        display: none;
+    }
+
+    .data-table th:last-child,
+    .data-table td:last-child {
+        display: flex !important;
+    }
+
 }

@@ -16,6 +16,13 @@
     </head>
     <body>
 
+        <!-- 1️⃣ طبقة التظليل عند فتح السايد بار (Overlay) -->
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+        <!-- 2️⃣ زر القائمة (Toggle Button) تم إضافته هنا -->
+        <button id="toggleSidebar" class="toggle-btn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
         <div class="dashboard-container">
             <!-- Sidebar -->
             <aside class="sidebar">
@@ -185,7 +192,33 @@
                 </form>
             </div>
         </div>
+        <script>
+            const toggleBtn = document.getElementById('toggleSidebar');
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
 
+            function openSidebar() {
+                sidebar.classList.add('active');
+                overlay.classList.add('active');
+            }
+
+            function closeSidebar() {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+            }
+
+            // إغلاق أو فتح عند الضغط على الزر
+            toggleBtn.addEventListener('click', () => {
+                if (sidebar.classList.contains('active')) {
+                    closeSidebar();
+                } else {
+                    openSidebar();
+                }
+            });
+
+            // إغلاق عند الضغط على الطبقة المظلمة
+            overlay.addEventListener('click', closeSidebar);
+        </script>
         <!-- Scripts -->
         <script
             src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

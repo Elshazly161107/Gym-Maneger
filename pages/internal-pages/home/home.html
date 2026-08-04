@@ -12,6 +12,10 @@
             referrerpolicy="no-referrer" />
     </head>
     <body>
+
+        <!-- 1️⃣ طبقة التظليل عند فتح السايد بار (Overlay) -->
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
         <div class="dashboard-container">
 
             <!-- الشريط الجانبي (Sidebar) -->
@@ -36,8 +40,8 @@
                         </li>
                         <li>
                             <a href="../workout_plans/workout_plans.html"><i
-                                    class="fa-solid fa-dumbbell"></i>
-                                <span>خطط التمارين</span></a>
+                                    class="fa-solid fa-dumbbell"></i> <span>خطط
+                                    التمارين</span></a>
                         </li>
                         <li>
                             <a href="../subscriptions/subscriptions.html"><i
@@ -71,7 +75,14 @@
                         <p>إليك نظرة عامة على نشاطك وأبطالك اليوم.</p>
                     </div>
 
-                    <div class="header-actions">
+                    <div class="header-actions"
+                        style="display: flex; align-items: center; gap: 15px;">
+
+                        <!-- 2️⃣ زر القائمة (Toggle Button) تم إضافته هنا -->
+                        <button id="toggleSidebar" class="toggle-btn">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+
                         <div class="user-profile">
                             <i class="fa-solid fa-user-ninja profile-icon"></i>
                             <div class="user-info">
@@ -85,7 +96,6 @@
 
                 <!-- كروت الإحصائيات (Stat Cards) -->
                 <section class="stats-grid">
-
                     <div class="stat-card">
                         <div class="stat-icon gold">
                             <i class="fa-solid fa-users"></i>
@@ -126,12 +136,10 @@
                             <p class="stat-number" id="monthlyRevenue">0 ج.م</p>
                         </div>
                     </div>
-
                 </section>
 
                 <!-- أقسام الإجراءات السريعة والجداول -->
                 <section class="dashboard-tables">
-
                     <!-- جدول أحدث اللاعبين -->
                     <div class="content-card">
                         <div class="card-header">
@@ -184,12 +192,40 @@
                             </table>
                         </div>
                     </div>
-
                 </section>
 
             </main>
         </div>
+
+        <script>
+            const toggleBtn = document.getElementById('toggleSidebar');
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+
+            function openSidebar() {
+                sidebar.classList.add('active');
+                overlay.classList.add('active');
+            }
+
+            function closeSidebar() {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+            }
+
+            // إغلاق أو فتح عند الضغط على الزر
+            toggleBtn.addEventListener('click', () => {
+                if (sidebar.classList.contains('active')) {
+                    closeSidebar();
+                } else {
+                    openSidebar();
+                }
+            });
+
+            // إغلاق عند الضغط على الطبقة المظلمة
+            overlay.addEventListener('click', closeSidebar);
+        </script>
+        <script
+            src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="home.js"></script>
     </body>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="home.js"></script>
 </html>
